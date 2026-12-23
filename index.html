@@ -125,6 +125,10 @@ textarea{display:block;width:100%;margin:.75rem 0 1rem;padding:.75rem;font:inher
 <section class="slip" id="slip" aria-live="polite">
 <h2 id="sum">pay what you like</h2>
 <div class="pay">
+<div id="mpbox" lang="es" hidden>
+<a id="mercado">pagar con mercado pago</a>
+<p>pesos, desde méxico.</p>
+</div>
 <div>
 <a id="paypal" href="https://paypal.me/qaymrowe">send with paypal</a>
 <p>it goes to kevin rowe, @qaymrowe.</p>
@@ -256,6 +260,7 @@ textarea{display:block;width:100%;margin:.75rem 0 1rem;padding:.75rem;font:inher
 </dialog>
 <script>
 const PAYPAL="https://paypal.me/qaymrowe";
+const MERCADO={50:"",100:"",200:"",500:"",1000:"",any:""};
 const AMOUNTS={USD:[3,5,10,25,50],MXN:[50,100,200,500,1000],CAD:[5,10,15,35,70]};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -266,6 +271,8 @@ const money=n=>`$${n} ${cur.toLowerCase()}`;
 const choose=n=>{
   $("#sum").textContent=n?money(n):"any amount";
   paypal.href=PAYPAL+(n?`/${n}${cur}`:"");
+  const mp=cur==="MXN"&&MERCADO[n||"any"];
+  $("#mpbox").hidden=!mp;if(mp)$("#mercado").href=mp;
   slip.hidden=false;
 };
 const draw=()=>{

@@ -8,4 +8,6 @@ chapbooks, zines, collage and photos by km. nada. static, no build step, no anal
 
 to change an amount, edit `AMOUNTS` near the top of the script in `index.html`.
 
+mercado pago: paste one payment link per peso amount into `MERCADO`, just under `PAYPAL`. an empty one keeps the button hidden for that amount.
+
 booklets are letter paper, two-sided, flip on short edge. the r2 bucket needs a cors policy allowing GET from `https://kmnada.page`, or the buttons fall back to a link to the original file.
