@@ -1,7 +1,11 @@
 # kmnada.page
 
-Chapbooks, zines, photos and support. One HTML file, no build step.
+chapbooks, zines, collage and photos by km. nada. static, no build step, no analytics.
 
-- `PAYPAL` and `AMOUNTS` near the top of the script set the payment link and the tabs.
-- To add a PDF, copy an `<li>` and change the title, the link and `data-item`.
-- `data-mx` marks anything posted in Mexico only.
+- `index.html` the whole page, fonts included
+- `covers/`, `art/` small previews. the full files live on r2
+- `pdf-lib.min.js` lays out booklets in the visitor's browser, loaded only when someone presses "make a booklet" or "print at home"
+
+to change an amount, edit `AMOUNTS` near the top of the script in `index.html`.
+
+booklets are letter paper, two-sided, flip on short edge. the r2 bucket needs a cors policy allowing GET from `https://kmnada.page`, or the buttons fall back to a link to the original file.
