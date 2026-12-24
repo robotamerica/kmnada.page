@@ -230,6 +230,7 @@ textarea{display:block;width:100%;margin:.75rem 0 1rem;padding:.75rem;font:inher
 <h2>made for you</h2>
 <p>tell me what you have in mind. pay once we agree.</p>
 <ul>
+<li><span class="n">photos of you, your party or your place</span><span></span><button class="add btn" type="button" data-item="photos of you, your party or your place (photo shoot)" hidden>ask</button><p>street, parties, portraits, buildings, lo-fi. digital, sent as files. i'm in oaxaca. the price depends on the job. <a href="https://kmnada.site">see how i shoot</a>.</p></li>
 <li><span class="n">a poem written for you <span class="k">from $5 usd</span></span><span></span><button class="add btn" type="button" data-item="a poem written for you (commission)" hidden>ask</button><p>sent as a file. anywhere.</p></li>
 <li><span class="n">a letterpress print, scanned <span class="k">from $8 usd</span></span><span></span><button class="add btn" type="button" data-item="a letterpress print, scanned (commission)" hidden>ask</button><p>set in wood or metal type, sent as a file. anywhere.</p></li>
 <li><span class="n">a duplo zine of your design <span class="k">from $12 usd</span></span><span></span><button class="add btn" type="button" data-mx data-item="a duplo zine of your design (commission)" hidden>ask</button><p>one page, black and white, 50 letter-size copies. posted in mexico only.</p></li>
@@ -303,7 +304,7 @@ $$(".add").forEach(b=>{
 });
 $("#write").onclick=()=>{
   const mx=$$(".add[data-mx]").some(b=>want.has(b.dataset.item));
-  const list=[...want].map(i=>"- "+i+(i.includes("photo print")?"\n  photo number, like 200-0007: ":"")).join("\n");
+  const list=[...want].map(i=>"- "+i+(i.includes("photo print")?"\n  photo number, like 200-0007: ":i.includes("photo shoot")?"\n  what, where and when: ":"")).join("\n");
   msg.value=`hello km,\n\ni'd like:\n${list}\n\n${mx?"city, state and postcode in mexico: ":"where i am: "}\nanything else: \n`;
   $("#lab").textContent=mx?"printed things are posted in mexico only. add your city, state and postcode, then send it.":"add anything i should know, then send it.";
   mail();$("#to").textContent="or send it to "+to;dlg.showModal();
