@@ -69,6 +69,9 @@ p{margin:0;max-width:54ch}
 .line li{position:relative}
 .line li::before{content:"";position:absolute;z-index:1;top:-.4rem;left:2.25rem;width:.55rem;height:1.6rem;background:var(--paper);border:2px solid var(--ink)}
 .shelf.line li:has(.n:hover) .pic img,.line .pic:hover img{transform:rotate(1.5deg)}
+.more section>ul.rolls{grid-template-columns:repeat(4,1fr)}
+.rolls .pic{height:auto}
+.rolls .pic img{width:100%;max-height:none}
 .shelf .n{font:400 1.875rem/1 var(--big);overflow-wrap:anywhere;text-decoration-thickness:2px;padding:.15rem 0}
 .shelf .k{margin:0;line-height:1.3}
 .shelf .btn{width:100%}
@@ -102,7 +105,7 @@ textarea{display:block;width:100%;margin:.75rem 0 1rem;padding:.75rem;font:inher
 .acts{display:flex;flex-wrap:wrap;gap:.75rem}
 #to{margin-top:1rem;overflow-wrap:anywhere}
 @media(max-width:46rem){.fold ol{grid-template-columns:1fr}.more .fold .flip{grid-template-columns:1fr}.more .fold li:not(.flip){display:grid;grid-template-columns:8rem 1fr;gap:0 1.25rem;align-items:start}.fold li:not(.flip) svg{grid-row:1/9;margin:0}}
-@media(max-width:34rem){.more section>ul.shelf{grid-template-columns:1fr 1fr}.shelf .btn{font-size:1rem}.more .fold li:not(.flip){grid-template-columns:5.5rem 1fr}.tab{height:8.5rem}.who nav{margin-left:0;width:100%}.more ul:not(.shelf) li{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:.8rem 0}ul:not(.shelf) .n{grid-column:1/-1}.btn{font-size:.9375rem;padding:0 .25rem}.n+span:empty{display:none}}
+@media(max-width:34rem){.more section>ul.shelf,.more section>ul.rolls{grid-template-columns:1fr 1fr}.shelf .btn{font-size:1rem}.more .fold li:not(.flip){grid-template-columns:5.5rem 1fr}.tab{height:8.5rem}.who nav{margin-left:0;width:100%}.more ul:not(.shelf) li{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:.8rem 0}ul:not(.shelf) .n{grid-column:1/-1}.btn{font-size:.9375rem;padding:0 .25rem}.n+span:empty{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tab.torn span{animation:none;visibility:hidden}.tab span,.pic img{transition:none}}
 </style>
 </head>
@@ -215,14 +218,12 @@ textarea{display:block;width:100%;margin:.75rem 0 1rem;padding:.75rem;font:inher
 </section>
 <section id="photos">
 <h2>photos</h2>
-<p>look through a series, then tell me which picture you want on paper. prints are posted in mexico only.</p>
-<ul>
-<li><span class="n">las calles</span><a class="btn" href="https://kmnada.site/las-calles" aria-label="see the photos: las calles">see the photos</a><button class="add btn" type="button" data-mx data-item="las calles (photo print)" hidden>print me one</button></li>
-<li><span class="n">los mercados</span><a class="btn" href="https://kmnada.site/los-mercados" aria-label="see the photos: los mercados">see the photos</a><button class="add btn" type="button" data-mx data-item="los mercados (photo print)" hidden>print me one</button></li>
-<li><span class="n">bloques en blanco y negro</span><a class="btn" href="https://kmnada.site/bloques-en-blanco-y-negro" aria-label="see the photos: bloques en blanco y negro">see the photos</a><button class="add btn" type="button" data-mx data-item="bloques en blanco y negro (photo print)" hidden>print me one</button></li>
-<li><span class="n">en rollo</span><a class="btn" href="https://kmnada.site/en-rollo" aria-label="see the photos: en rollo">see the photos</a><button class="add btn" type="button" data-mx data-item="en rollo (photo print)" hidden>print me one</button></li>
-<li><span class="n">las fiestas</span><a class="btn" href="https://kmnada.site/las-fiestas" aria-label="see the photos: las fiestas">see the photos</a><button class="add btn" type="button" data-mx data-item="las fiestas (photo print)" hidden>print me one</button></li>
-<li><span class="n">anuncios de lo que vendrá</span><a class="btn" href="https://kmnada.site/anuncios-de-lo-que-vendra" aria-label="see the photos: anuncios de lo que vendrá">see the photos</a><button class="add btn" type="button" data-mx data-item="anuncios de lo que vendrá (photo print)" hidden>print me one</button></li>
+<p>four rolls, 36 photos each. open one and look through it. every photo has a number, like <span style="white-space:nowrap">200-0007</span>. tell me the number and i'll put that one on paper. prints are posted in mexico only.</p>
+<ul class="shelf rolls">
+<li><a class="pic" href="https://kmnada.site/" tabindex="-1" aria-hidden="true"><img src="photos/las-calles.webp" width="376" height="560" alt="" loading="lazy"></a><a class="n" href="https://kmnada.site/">las calles</a><span class="k">the streets</span><a class="btn make" href="https://kmnada.site/" aria-label="open the roll: las calles">open the roll</a><button class="add btn" type="button" data-mx data-item="las calles (photo print)" hidden>print me one</button></li>
+<li><a class="pic" href="https://kmnada.site/#los-mercados" tabindex="-1" aria-hidden="true"><img src="photos/mercados.webp" width="376" height="560" alt="" loading="lazy"></a><a class="n" href="https://kmnada.site/#los-mercados">mercados</a><span class="k">the markets</span><a class="btn make" href="https://kmnada.site/#los-mercados" aria-label="open the roll: mercados">open the roll</a><button class="add btn" type="button" data-mx data-item="mercados (photo print)" hidden>print me one</button></li>
+<li><a class="pic" href="https://kmnada.site/#bloques-en-blanco-y-negro" tabindex="-1" aria-hidden="true"><img src="photos/bloques.webp" width="376" height="560" alt="" loading="lazy"></a><a class="n" href="https://kmnada.site/#bloques-en-blanco-y-negro">bloques</a><span class="k">blocks, in black and white</span><a class="btn make" href="https://kmnada.site/#bloques-en-blanco-y-negro" aria-label="open the roll: bloques">open the roll</a><button class="add btn" type="button" data-mx data-item="bloques (photo print)" hidden>print me one</button></li>
+<li><a class="pic" href="https://kmnada.site/#la-fiesta" tabindex="-1" aria-hidden="true"><img src="photos/la-fiesta.webp" width="376" height="560" alt="" loading="lazy"></a><a class="n" href="https://kmnada.site/#la-fiesta">la fiesta</a><span class="k">the whole town</span><a class="btn make" href="https://kmnada.site/#la-fiesta" aria-label="open the roll: la fiesta">open the roll</a><button class="add btn" type="button" data-mx data-item="la fiesta (photo print)" hidden>print me one</button></li>
 </ul>
 </section>
 <section id="made">
@@ -302,7 +303,7 @@ $$(".add").forEach(b=>{
 });
 $("#write").onclick=()=>{
   const mx=$$(".add[data-mx]").some(b=>want.has(b.dataset.item));
-  const list=[...want].map(i=>"- "+i+(i.includes("photo print")?"\n  which picture: ":"")).join("\n");
+  const list=[...want].map(i=>"- "+i+(i.includes("photo print")?"\n  photo number, like 200-0007: ":"")).join("\n");
   msg.value=`hello km,\n\ni'd like:\n${list}\n\n${mx?"city, state and postcode in mexico: ":"where i am: "}\nanything else: \n`;
   $("#lab").textContent=mx?"printed things are posted in mexico only. add your city, state and postcode, then send it.":"add anything i should know, then send it.";
   mail();$("#to").textContent="or send it to "+to;dlg.showModal();

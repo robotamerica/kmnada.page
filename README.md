@@ -4,6 +4,7 @@ chapbooks, zines, collage and photos by km. nada. static, no build step, no anal
 
 - `index.html` the whole page, fonts included
 - `covers/`, `art/` small previews. the full files live on r2
+- `photos/` the four film boxes. each opens its roll on kmnada.site
 - `pdf-lib.min.js` lays out booklets in the visitor's browser, loaded only when someone presses "make a booklet" or "print at home"
 
 to change an amount, edit `AMOUNTS` near the top of the script in `index.html`.
